@@ -15,33 +15,39 @@ export default function Home() {
     <main>
       {/* Hero Section with Background Image */}
       <section
-        style={{
-          padding: 36,
-          color: "white",
-          backgroundImage:
-            `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),  url(${heroImg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          height: 500,
-        }}
-      >
-        <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
-          <h1>Welcome to Walk me Out</h1>
-          <Link
-            to="/products"
-            style={{
-              background: "white",
-              color: "#111",
-              padding: "8px 12px",
-              borderRadius: 6,
-              textDecoration: "none",
-              fontWeight: "bold",
-            }}
-          >
-            Shop Products
-          </Link>
-        </div>
-      </section>
+  style={{
+    padding: 36,
+    color: "white",
+    backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${heroImg})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    height: 500,
+    display: "flex",             // 🔹 make section a flex container
+    alignItems: "center",        // 🔹 vertical position (center, flex-start, flex-end)
+    justifyContent: "center",    // 🔹 horizontal position (center, flex-start, flex-end)
+    textAlign: "center",
+  }}
+>
+  <div style={{ maxWidth: 800 }}>
+    <h1 style={{ fontSize: "2.5rem", marginBottom: 16 }}>
+      Welcome to Walk me Out
+    </h1>
+    <Link
+      to="/products"
+      style={{
+        background: "white",
+        color: "#111",
+        padding: "10px 18px",
+        borderRadius: 6,
+        textDecoration: "none",
+        fontWeight: "bold",
+        display: "inline-block",
+      }}
+    >
+      Shop Products
+    </Link>
+  </div>
+</section>
 
       {/* Featured Products Section */}
       <section style={{ padding: "28px 0" }}>
