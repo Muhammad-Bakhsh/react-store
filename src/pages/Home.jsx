@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import heroImg from '../assets/hero.jpg';
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
@@ -12,20 +13,55 @@ export default function Home() {
 
   return (
     <main>
-      <section style={{ padding: 36, background: "linear-gradient(90deg,#7c3aed,#ec4899)", color: "white" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <h1>Welcome to ReactStore</h1>
-          <Link to="/products" style={{ background: "white", padding: "8px 12px", borderRadius: 6 }}>Shop Products</Link>
+      {/* Hero Section with Background Image */}
+      <section
+        style={{
+          padding: 36,
+          color: "white",
+          backgroundImage:
+            `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),  url(${heroImg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          height: 500,
+        }}
+      >
+        <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
+          <h1>Welcome to Walk me Out</h1>
+          <Link
+            to="/products"
+            style={{
+              background: "white",
+              color: "#111",
+              padding: "8px 12px",
+              borderRadius: 6,
+              textDecoration: "none",
+              fontWeight: "bold",
+            }}
+          >
+            Shop Products
+          </Link>
         </div>
       </section>
+
+      {/* Featured Products Section */}
       <section style={{ padding: "28px 0" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <h2>Featured</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
+          <h2>Featured Collection</h2>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
+              gap: 12,
+            }}
+          >
             {featured.map(p => (
               <article key={p.id} style={{ border: "1px solid #ddd", padding: 12 }}>
                 <Link to={`/products/${p.id}`}>
-                  <img src={p.image} alt={p.title} style={{ height: 140, objectFit: "contain" }} />
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    style={{ height: 140, objectFit: "contain" }}
+                  />
                   <h3>{p.title}</h3>
                   <p>${p.price.toFixed(2)}</p>
                 </Link>
